@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reports</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1>Complaint Reports</h1>
+
+<canvas id="myChart"></canvas>
+
+<script>
+let complaints = JSON.parse(localStorage.getItem("complaints")) || [];
+
+let pending = complaints.filter(c => c.status === "Pending").length;
+let resolved = complaints.filter(c => c.status === "Resolved").length;
+
+new Chart(document.getElementById('myChart'), {
+    type: 'pie',
+
+    data: {
+        labels: ['Pending', 'Resolved'],
+
+        datasets: [{
+            data: [pending, resolved]
+        }]
+    }
+});
+</script>
+
+</body>
+</html>

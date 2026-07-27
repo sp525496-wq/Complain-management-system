@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Complaint Management Login</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:Arial, sans-serif;
+
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    background:url('https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1600&auto=format&fit=crop')
+    no-repeat center center fixed;
+
+    background-size:cover;
+}
+
+/* Overlay */
+
+.overlay{
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.6);
+
+    z-index:1;
+}
+
+/* Main Container */
+
+.container{
+
+    position:relative;
+
+    z-index:2;
+
+    width:950px;
+
+    min-height:600px;
+
+    display:flex;
+
+    border-radius:25px;
+
+    overflow:hidden;
+
+    box-shadow:0 0 30px rgba(0,0,0,0.5);
+
+    backdrop-filter:blur(10px);
+}
+
+/* Left Section */
+
+.left-section{
+
+    width:50%;
+
+    background:linear-gradient(
+    135deg,
+    rgba(244,180,26,0.9),
+    rgba(255,152,0,0.8)
+    );
+
+    color:white;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px;
+
+    text-align:center;
+}
+
+.left-section h1{
+
+    font-size:42px;
+
+    margin-bottom:20px;
+}
+
+.left-section p{
+
+    font-size:18px;
+
+    line-height:1.8;
+}
+
+/* Right Section */
+
+.right-section{
+
+    width:50%;
+
+    background:rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(15px);
+
+    padding:40px;
+
+    color:white;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+}
+
+.form-title{
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+    font-size:35px;
+
+    color:#f4b41a;
+}
+
+/* Input Box */
+
+.input-box{
+
+    margin-bottom:20px;
+}
+
+.input-box label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    font-size:16px;
+}
+
+.input-box input{
+
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:10px;
+
+    font-size:16px;
+
+    background:rgba(255,255,255,0.2);
+
+    color:white;
+}
+
+.input-box input::placeholder{
+
+    color:#ddd;
+}
+
+/* Buttons */
+
+.main-btn{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#f4b41a;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.4s;
+}
+
+.main-btn:hover{
+
+    background:#ff9800;
+
+    transform:scale(1.03);
+}
+
+/* Links */
+
+.extra-links{
+
+    margin-top:20px;
+
+    display:flex;
+
+    justify-content:space-between;
+}
+
+.extra-links a{
+
+    color:white;
+
+    text-decoration:none;
+
+    font-size:14px;
+
+    cursor:pointer;
+}
+
+.extra-links a:hover{
+
+    text-decoration:underline;
+}
+
+/* Footer */
+
+.footer{
+
+    text-align:center;
+
+    margin-top:25px;
+
+    font-size:14px;
+
+    color:#ddd;
+}
+
+/* Message */
+
+#message{
+
+    text-align:center;
+
+    margin-top:15px;
+
+    font-weight:bold;
+}
+
+/* Hide Forms */
+
+.hidden{
+
+    display:none;
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+    .container{
+
+        width:95%;
+
+        flex-direction:column;
+    }
+
+    .left-section,
+    .right-section{
+
+        width:100%;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+<!-- Left Section -->
+
+<div class="left-section">
+
+    <h1>
+
+        📋 Complaint Management System
+
+    </h1>
+
+    <p>
+
+        Register complaints online,
+        track complaint status and
+        manage complaints easily.
+
+        <br><br>
+
+        Fast • Secure • Reliable
+
+    </p>
+
+</div>
+
+<!-- Right Section -->
+
+<div class="right-section">
+
+<!-- LOGIN FORM -->
+
+<div id="loginForm">
+
+    <h2 class="form-title">
+
+        Login Account
+
+    </h2>
+
+    <form onsubmit="return login()">
+
+        <div class="input-box">
+
+            <label>Username</label>
+
+            <input type="text"
+            id="username"
+            placeholder="Enter Username"
+            required>
+
+        </div>
+
+        <div class="input-box">
+
+            <label>Password</label>
+
+            <input type="password"
+            id="password"
+            placeholder="Enter Password"
+            required>
+
+        </div>
+
+        <button type="submit"
+        class="main-btn">
+
+            Login
+
+        </button>
+
+        <p id="message"></p>
+
+    </form>
+
+    <div class="extra-links">
+
+        <a onclick="showForgotPassword()">
+
+            Forgot Password?
+
+        </a>
+
+        <a onclick="showCreateAccount()">
+
+            Create Account
+
+        </a>
+
+    </div>
+
+</div>
+
+<!-- CREATE ACCOUNT FORM -->
+
+<div id="createAccountForm"
+class="hidden">
+
+    <h2 class="form-title">
+
+        Create Account
+
+    </h2>
+
+    <form onsubmit="return createAccount()">
+
+        <div class="input-box">
+
+            <label>Full Name</label>
+
+            <input type="text"
+            id="newName"
+            placeholder="Enter Full Name"
+            required>
+
+        </div>
+
+        <div class="input-box">
+
+            <label>Email</label>
+
+            <input type="email"
+            id="newEmail"
+            placeholder="Enter Email"
+            required>
+
+        </div>
+
+        <div class="input-box">
+
+            <label>Username</label>
+
+            <input type="text"
+            id="newUsername"
+            placeholder="Create Username"
+            required>
+
+        </div>
+
+        <div class="input-box">
+
+            <label>Password</label>
+
+            <input type="password"
+            id="newPassword"
+            placeholder="Create Password"
+            required>
+
+        </div>
+
+        <button type="submit"
+        class="main-btn">
+
+            Create Account
+
+        </button>
+
+    </form>
+
+    <div class="extra-links">
+
+        <a onclick="showLogin()">
+
+            Back to Login
+
+        </a>
+
+    </div>
+
+</div>
+
+<!-- FORGOT PASSWORD FORM -->
+
+<div id="forgotPasswordForm"
+class="hidden">
+
+    <h2 class="form-title">
+
+        Forgot Password
+
+    </h2>
+
+    <form onsubmit="return resetPassword()">
+
+        <div class="input-box">
+
+            <label>Email</label>
+
+            <input type="email"
+            id="forgotEmail"
+            placeholder="Enter Registered Email"
+            required>
+
+        </div>
+
+        <button type="submit"
+        class="main-btn">
+
+            Reset Password
+
+        </button>
+
+    </form>
+
+    <div class="extra-links">
+
+        <a onclick="showLogin()">
+
+            Back to Login
+
+        </a>
+
+    </div>
+
+</div>
+
+<div class="footer">
+
+    © 2026 Complaint Management System
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* LOGIN */
+
+function login(){
+
+    let username =
+    document.getElementById("username").value;
+
+    let password =
+    document.getElementById("password").value;
+
+    let message =
+    document.getElementById("message");
+
+    let savedUser =
+    JSON.parse(localStorage.getItem("user"));
+
+    if(savedUser){
+
+        if(username === savedUser.username
+        && password === savedUser.password){
+
+            message.style.color = "lightgreen";
+
+            message.innerHTML =
+            "Login Successful... Redirecting";
+
+            setTimeout(function(){
+
+                window.location.href =
+                "index.html";
+
+            },1500);
+        }
+
+        else{
+
+            message.style.color = "red";
+
+            message.innerHTML =
+            "Invalid Username or Password";
+        }
+    }
+
+    else{
+
+        if(username === "Nitin"
+        && password === "Nitin123"){
+
+            message.style.color = "lightgreen";
+
+            message.innerHTML =
+            "Login Successful... Redirecting";
+
+            setTimeout(function(){
+
+                window.location.href =
+                "index.html";
+
+            },1500);
+        }
+
+        else{
+
+            message.style.color = "red";
+
+            message.innerHTML =
+            "Invalid Username or Password";
+        }
+    }
+
+    return false;
+}
+
+/* CREATE ACCOUNT */
+
+function createAccount(){
+
+    let user = {
+
+        name:
+        document.getElementById("newName").value,
+
+        email:
+        document.getElementById("newEmail").value,
+
+        username:
+        document.getElementById("newUsername").value,
+
+        password:
+        document.getElementById("newPassword").value
+    };
+
+    localStorage.setItem(
+    "user",
+    JSON.stringify(user)
+    );
+
+    alert("Account Created Successfully");
+
+    showLogin();
+
+    return false;
+}
+
+/* RESET PASSWORD */
+
+function resetPassword(){
+
+    let email =
+    document.getElementById("forgotEmail").value;
+
+    let savedUser =
+    JSON.parse(localStorage.getItem("user"));
+
+    if(savedUser
+    && email === savedUser.email){
+
+        alert(
+        "Password Reset Link Sent to: "
+        + email
+        );
+    }
+
+    else{
+
+        alert("Email Not Found");
+    }
+
+    return false;
+}
+
+/* FORM SWITCHING */
+
+function showCreateAccount(){
+
+    document.getElementById("loginForm")
+    .classList.add("hidden");
+
+    document.getElementById("forgotPasswordForm")
+    .classList.add("hidden");
+
+    document.getElementById("createAccountForm")
+    .classList.remove("hidden");
+}
+
+function showForgotPassword(){
+
+    document.getElementById("loginForm")
+    .classList.add("hidden");
+
+    document.getElementById("createAccountForm")
+    .classList.add("hidden");
+
+    document.getElementById("forgotPasswordForm")
+    .classList.remove("hidden");
+}
+
+function showLogin(){
+
+    document.getElementById("createAccountForm")
+    .classList.add("hidden");
+
+    document.getElementById("forgotPasswordForm")
+    .classList.add("hidden");
+
+    document.getElementById("loginForm")
+    .classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>

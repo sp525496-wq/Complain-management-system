@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Complaint Management System</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:Arial, sans-serif;
+
+    background:url('https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1600&auto=format&fit=crop')
+    no-repeat center center fixed;
+
+    background-size:cover;
+
+    color:white;
+
+    overflow-x:hidden;
+}
+
+/* Overlay */
+
+.overlay{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.6);
+
+    z-index:-1;
+}
+
+/* Navbar */
+
+.navbar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:20px 40px;
+
+    background:rgba(255,255,255,0.1);
+
+    backdrop-filter:blur(10px);
+
+    box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+.logo{
+
+    font-size:30px;
+
+    font-weight:bold;
+
+    color:#f4b41a;
+}
+
+.nav-buttons button{
+
+    padding:10px 20px;
+
+    margin-left:10px;
+
+    border:none;
+
+    border-radius:30px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.nav-buttons button:hover{
+
+    transform:scale(1.05);
+}
+
+/* Hero Section */
+
+.hero{
+
+    text-align:center;
+
+    margin-top:70px;
+
+    padding:20px;
+}
+
+.hero h1{
+
+    font-size:55px;
+
+    margin-bottom:20px;
+
+    text-shadow:2px 2px 5px black;
+}
+
+.hero p{
+
+    font-size:24px;
+
+    color:#ddd;
+}
+
+/* Notice */
+
+.notice{
+
+    width:90%;
+
+    margin:30px auto;
+
+    background:#f4b41a;
+
+    color:black;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    font-weight:bold;
+
+    box-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+
+/* Statistics */
+
+.stats-container{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:30px;
+
+    flex-wrap:wrap;
+
+    margin-top:50px;
+}
+
+.stat-card{
+
+    width:230px;
+
+    padding:30px;
+
+    text-align:center;
+
+    background:rgba(255,255,255,0.15);
+
+    border-radius:20px;
+
+    backdrop-filter:blur(10px);
+
+    box-shadow:0 0 15px rgba(0,0,0,0.4);
+
+    transition:0.4s;
+}
+
+.stat-card:hover{
+
+    transform:translateY(-10px);
+}
+
+.stat-card h2{
+
+    font-size:42px;
+
+    color:#f4b41a;
+
+    margin-bottom:10px;
+}
+
+.stat-card p{
+
+    font-size:20px;
+}
+
+/* Dashboard Buttons */
+
+.button-container{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:30px;
+
+    flex-wrap:wrap;
+
+    margin-top:70px;
+
+    padding:20px;
+}
+
+.option-button{
+
+    padding:22px 40px;
+
+    border:none;
+
+    border-radius:15px;
+
+    background:#f4b41a;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.4s;
+
+    box-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+
+.option-button:hover{
+
+    transform:scale(1.1);
+
+    background:#ff9800;
+}
+
+/* Features */
+
+.features{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:25px;
+
+    flex-wrap:wrap;
+
+    margin:70px 20px;
+}
+
+.feature-box{
+
+    width:260px;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    background:rgba(255,255,255,0.15);
+
+    backdrop-filter:blur(10px);
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    transition:0.4s;
+}
+
+.feature-box:hover{
+
+    transform:translateY(-10px);
+}
+
+/* About Section */
+
+.about{
+
+    width:85%;
+
+    margin:50px auto;
+
+    background:rgba(255,255,255,0.1);
+
+    padding:40px;
+
+    border-radius:20px;
+
+    backdrop-filter:blur(10px);
+
+    line-height:1.8;
+}
+
+.about h2{
+
+    margin-bottom:20px;
+
+    color:#f4b41a;
+
+    font-size:35px;
+}
+
+.about p{
+
+    font-size:18px;
+}
+
+/* Footer */
+
+footer{
+
+    margin-top:50px;
+
+    background:rgba(0,0,0,0.7);
+
+    padding:30px;
+
+    text-align:center;
+}
+
+footer h3{
+
+    color:#f4b41a;
+
+    margin-bottom:10px;
+}
+
+/* Dark Mode */
+
+.dark{
+
+    background:black;
+}
+
+.dark .navbar{
+
+    background:#111;
+}
+
+.dark .stat-card,
+.dark .feature-box,
+.dark .about{
+
+    background:#222;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<!-- Navbar -->
+
+<div class="navbar">
+
+    <div class="logo">
+
+        📋 Complaint Management System
+
+    </div>
+
+    <div class="nav-buttons">
+
+        <button onclick="toggleDarkMode()">
+
+            🌙 Dark Mode
+
+        </button>
+
+        <button onclick="logout()">
+
+            Logout
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- Hero Section -->
+
+<div class="hero">
+
+    <h1>
+
+        Smart Online Complaint Management System
+
+    </h1>
+
+    <p>
+
+        Register, Track & Resolve Complaints Easily
+
+    </p>
+
+</div>
+
+<!-- Notice -->
+
+<div class="notice">
+
+<marquee>
+
+🚨 Welcome to Complaint Management Portal |
+Fast Complaint Resolution |
+24×7 Customer Support |
+Easy Tracking System |
+Secure & Reliable Platform
+
+</marquee>
+
+</div>
+
+<!-- Statistics -->
+
+<div class="stats-container">
+
+    <div class="stat-card">
+
+        <h2>120+</h2>
+
+        <p>Total Complaints</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h2>95+</h2>
+
+        <p>Resolved Cases</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h2>15+</h2>
+
+        <p>Pending Complaints</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h2>24×7</h2>
+
+        <p>Support Available</p>
+
+    </div>
+
+</div>
+
+<!-- Main Dashboard Buttons -->
+
+<div class="button-container">
+
+    <button class="option-button"
+    onclick="location.href='register.html'">
+
+        📝 Register Complaint
+
+    </button>
+
+    <button class="option-button"
+    onclick="location.href='track.html'">
+
+        🔍 Track Complaint
+
+    </button>
+
+    <button class="option-button"
+    onclick="location.href='history.html'">
+
+        📂 Complaint History
+
+    </button>
+
+    <button class="option-button"
+    onclick="location.href='admin.html'">
+
+        🛠 Admin Panel
+
+    </button>
+
+</div>
+
+<!-- Features -->
+
+<div class="features">
+
+    <div class="feature-box">
+
+        ⚡ Fast Complaint Resolution
+
+    </div>
+
+    <div class="feature-box">
+
+        🔒 Secure Complaint System
+
+    </div>
+
+    <div class="feature-box">
+
+        📱 Mobile Friendly Dashboard
+
+    </div>
+
+    <div class="feature-box">
+
+        📊 Live Complaint Tracking
+
+    </div>
+
+</div>
+
+<!-- About -->
+
+<div class="about">
+
+    <h2>
+
+        About Project
+
+    </h2>
+
+    <p>
+
+        This Complaint Management System is developed as a Major Project
+        using HTML, CSS and JavaScript. The system helps users register,
+        track and manage complaints online. It also provides an Admin
+        Dashboard for complaint monitoring and status updates.
+
+        The system improves transparency, reduces paperwork and provides
+        faster complaint resolution for users.
+
+    </p>
+
+</div>
+
+<!-- Footer -->
+
+<footer>
+
+    <h3>
+
+        Complaint Management System
+
+    </h3>
+
+    <p>
+
+        Designed for Major Project Submission
+
+    </p>
+
+    <br>
+
+    <p>
+
+        📍 New Delhi, India
+
+    </p>
+
+    <p>
+
+        📧 support@cms.com
+
+    </p>
+
+    <p>
+
+        📞 +91 9876543210
+
+    </p>
+
+</footer>
+
+<script>
+
+function logout(){
+
+    if(confirm("Are you sure you want to logout?")){
+
+        window.location.href = "login.html";
+    }
+}
+
+function toggleDarkMode(){
+
+    document.body.classList.toggle("dark");
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Admin Panel</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:Arial, sans-serif;
+
+    min-height:100vh;
+
+    background:url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1600&auto=format&fit=crop')
+    no-repeat center center fixed;
+
+    background-size:cover;
+
+    color:white;
+
+    overflow-x:hidden;
+}
+
+/* Overlay */
+
+.overlay{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.7);
+
+    z-index:-1;
+}
+
+/* Navbar */
+
+.navbar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:20px 40px;
+
+    background:rgba(255,255,255,0.1);
+
+    backdrop-filter:blur(10px);
+
+    box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+.logo{
+
+    font-size:30px;
+
+    font-weight:bold;
+
+    color:#f4b41a;
+}
+
+.nav-buttons{
+
+    display:flex;
+
+    gap:15px;
+}
+
+.nav-btn{
+
+    padding:12px 22px;
+
+    border:none;
+
+    border-radius:30px;
+
+    background:#f4b41a;
+
+    color:white;
+
+    font-size:15px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.4s;
+}
+
+.nav-btn:hover{
+
+    background:#ff9800;
+
+    transform:scale(1.05);
+}
+
+/* Hero */
+
+.hero{
+
+    text-align:center;
+
+    margin-top:50px;
+}
+
+.hero h1{
+
+    font-size:55px;
+
+    color:#f4b41a;
+
+    margin-bottom:15px;
+
+    text-shadow:2px 2px 5px black;
+}
+
+.hero p{
+
+    font-size:22px;
+
+    color:#ddd;
+}
+
+/* Stats */
+
+.stats{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:25px;
+
+    flex-wrap:wrap;
+
+    margin:50px 20px;
+}
+
+.stat-card{
+
+    width:240px;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    background:rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(10px);
+
+    box-shadow:0 0 15px rgba(0,0,0,0.4);
+
+    transition:0.4s;
+}
+
+.stat-card:hover{
+
+    transform:translateY(-10px);
+}
+
+.stat-card h2{
+
+    font-size:42px;
+
+    color:#f4b41a;
+
+    margin-bottom:10px;
+}
+
+.stat-card p{
+
+    font-size:20px;
+}
+
+/* Search */
+
+.search-box{
+
+    width:90%;
+
+    margin:20px auto;
+
+    display:flex;
+
+    gap:15px;
+}
+
+.search-box input{
+
+    flex:1;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    outline:none;
+
+    font-size:16px;
+
+    background:rgba(255,255,255,0.2);
+
+    color:white;
+}
+
+.search-box input::placeholder{
+
+    color:#ddd;
+}
+
+.search-box button{
+
+    padding:15px 25px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#f4b41a;
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+/* Complaint Table */
+
+.table-container{
+
+    width:95%;
+
+    margin:40px auto;
+
+    overflow-x:auto;
+
+    background:rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:20px;
+
+    padding:20px;
+
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+}
+
+table th{
+
+    background:#f4b41a;
+
+    padding:15px;
+
+    font-size:18px;
+}
+
+table td{
+
+    padding:15px;
+
+    text-align:center;
+
+    border-bottom:1px solid rgba(255,255,255,0.2);
+}
+
+/* Buttons */
+
+.resolve-btn{
+
+    padding:10px 15px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:green;
+
+    color:white;
+
+    cursor:pointer;
+
+    margin-right:8px;
+}
+
+.delete-btn{
+
+    padding:10px 15px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:red;
+
+    color:white;
+
+    cursor:pointer;
+}
+
+/* Features */
+
+.features{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+    margin:60px 20px;
+}
+
+.feature-card{
+
+    width:250px;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    background:rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(10px);
+
+    box-shadow:0 0 10px rgba(0,0,0,0.3);
+
+    transition:0.4s;
+}
+
+.feature-card:hover{
+
+    transform:translateY(-10px);
+}
+
+.feature-card h3{
+
+    margin-bottom:12px;
+
+    color:#f4b41a;
+}
+
+/* Footer */
+
+footer{
+
+    margin-top:60px;
+
+    background:rgba(0,0,0,0.7);
+
+    text-align:center;
+
+    padding:30px;
+}
+
+footer h3{
+
+    color:#f4b41a;
+
+    margin-bottom:10px;
+}
+
+/* Responsive */
+
+@media(max-width:700px){
+
+    .hero h1{
+
+        font-size:38px;
+    }
+
+    .navbar{
+
+        padding:15px 20px;
+    }
+
+    .logo{
+
+        font-size:22px;
+    }
+
+    .search-box{
+
+        flex-direction:column;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<!-- Navbar -->
+
+<div class="navbar">
+
+    <div class="logo">
+
+        🛠 Admin Panel
+
+    </div>
+
+    <div class="nav-buttons">
+
+        <button class="nav-btn"
+        onclick="location.href='index.html'">
+
+            ⬅ Dashboard
+
+        </button>
+
+        <button class="nav-btn"
+        onclick="location.href='history.html'">
+
+            📂 History
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- Hero -->
+
+<div class="hero">
+
+    <h1>
+
+        Complaint Management Admin Dashboard
+
+    </h1>
+
+    <p>
+
+        Manage, Update & Monitor Complaints
+
+    </p>
+
+</div>
+
+<!-- Statistics -->
+
+<div class="stats">
+
+    <div class="stat-card">
+
+        <h2 id="totalComplaints">
+
+            0
+
+        </h2>
+
+        <p>Total Complaints</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h2 id="resolvedComplaints">
+
+            0
+
+        </h2>
+
+        <p>Resolved Complaints</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h2 id="pendingComplaints">
+
+            0
+
+        </h2>
+
+        <p>Pending Complaints</p>
+
+    </div>
+
+</div>
+
+<!-- Search -->
+
+<div class="search-box">
+
+    <input type="text"
+    id="searchInput"
+    placeholder="Search Complaint ID">
+
+    <button onclick="searchComplaint()">
+
+        🔍 Search
+
+    </button>
+
+</div>
+
+<!-- Table -->
+
+<div class="table-container">
+
+<table>
+
+    <thead>
+
+        <tr>
+
+            <th>ID</th>
+
+            <th>Name</th>
+
+            <th>Category</th>
+
+            <th>Status</th>
+
+            <th>Date</th>
+
+            <th>Actions</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody id="tableData">
+
+    </tbody>
+
+</table>
+
+</div>
+
+<!-- Features -->
+
+<div class="features">
+
+    <div class="feature-card">
+
+        <h3>
+
+            📊 Live Monitoring
+
+        </h3>
+
+        <p>
+
+            View complaint updates in real-time.
+
+        </p>
+
+    </div>
+
+    <div class="feature-card">
+
+        <h3>
+
+            ⚡ Fast Management
+
+        </h3>
+
+        <p>
+
+            Resolve complaints instantly.
+
+        </p>
+
+    </div>
+
+    <div class="feature-card">
+
+        <h3>
+
+            🔒 Secure Admin System
+
+        </h3>
+
+        <p>
+
+            Safe complaint handling system.
+
+        </p>
+
+    </div>
+
+</div>
+
+<!-- Footer -->
+
+<footer>
+
+    <h3>
+
+        Complaint Management System
+
+    </h3>
+
+    <p>
+
+        Major Project Using HTML, CSS & JavaScript
+
+    </p>
+
+    <br>
+
+    <p>
+
+        📍 New Delhi, India
+
+    </p>
+
+    <p>
+
+        📧 support@cms.com
+
+    </p>
+
+    <p>
+
+        📞 +91 9876543210
+
+    </p>
+
+</footer>
+
+<script>
+
+let complaints =
+JSON.parse(
+localStorage.getItem("complaints")
+) || [];
+
+function displayComplaints(data){
+
+    let output = "";
+
+    data.forEach((c,index)=>{
+
+        output += `
+
+        <tr>
+
+            <td>${c.id}</td>
+
+            <td>${c.name}</td>
+
+            <td>${c.category}</td>
+
+            <td>${c.status}</td>
+
+            <td>${c.date}</td>
+
+            <td>
+
+                <button class="resolve-btn"
+                onclick="resolveComplaint(${index})">
+
+                    Resolve
+
+                </button>
+
+                <button class="delete-btn"
+                onclick="deleteComplaint(${index})">
+
+                    Delete
+
+                </button>
+
+            </td>
+
+        </tr>
+        `;
+    });
+
+    document.getElementById("tableData")
+    .innerHTML = output;
+
+    updateStats();
+}
+
+/* Resolve Complaint */
+
+function resolveComplaint(index){
+
+    complaints[index].status =
+    "Resolved";
+
+    localStorage.setItem(
+    "complaints",
+    JSON.stringify(complaints)
+    );
+
+    displayComplaints(complaints);
+}
+
+/* Delete Complaint */
+
+function deleteComplaint(index){
+
+    if(confirm(
+    "Are you sure you want to delete?"
+    )){
+
+        complaints.splice(index,1);
+
+        localStorage.setItem(
+        "complaints",
+        JSON.stringify(complaints)
+        );
+
+        displayComplaints(complaints);
+    }
+}
+
+/* Search */
+
+function searchComplaint(){
+
+    let value =
+    document.getElementById("searchInput")
+    .value
+    .toLowerCase();
+
+    let filtered =
+    complaints.filter(c =>
+    c.id.toLowerCase().includes(value)
+    );
+
+    displayComplaints(filtered);
+}
+
+/* Statistics */
+
+function updateStats(){
+
+    let total =
+    complaints.length;
+
+    let resolved =
+    complaints.filter(c =>
+    c.status === "Resolved"
+    ).length;
+
+    let pending =
+    total - resolved;
+
+    document.getElementById(
+    "totalComplaints"
+    ).innerHTML = total;
+
+    document.getElementById(
+    "resolvedComplaints"
+    ).innerHTML = resolved;
+
+    document.getElementById(
+    "pendingComplaints"
+    ).innerHTML = pending;
+}
+
+/* Initial Load */
+
+displayComplaints(complaints);
+
+</script>
+
+</body>
+</html>
